@@ -1,0 +1,26 @@
+[gd_scene load_steps=4 format=3 uid="uid://8t7f8o6watui"]
+
+[ext_resource type="FontFile" uid="uid://dw7rvmt4o4pl8" path="res://Fonts/IBMPlexMono-Medium.ttf" id="1_ttkpt"]
+[ext_resource type="Script" path="res://Scripts/InputResponse.gd" id="1_u0xle"]
+[ext_resource type="PackedScene" uid="uid://6g7hnkqdijph" path="res://Prefabs/Response.tscn" id="3_pmbi3"]
+
+[node name="InputResponse" type="VBoxContainer"]
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -35.0
+offset_bottom = 35.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_u0xle")
+
+[node name="InputHistory" type="Label" parent="."]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.666569, 0.666569, 0.666569, 1)
+theme_override_fonts/font = ExtResource("1_ttkpt")
+theme_override_font_sizes/font_size = 14
+text = " > This is what the user typed"
+
+[node name="Response" parent="." instance=ExtResource("3_pmbi3")]
+layout_mode = 2

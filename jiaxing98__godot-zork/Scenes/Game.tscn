@@ -1,0 +1,111 @@
+[gd_scene load_steps=13 format=3 uid="uid://c1h40dqgjh5mb"]
+
+[ext_resource type="Script" path="res://Scripts/Game.gd" id="1_u8d2b"]
+[ext_resource type="Script" path="res://Scripts/CommandProcessor.gd" id="2_4bjr4"]
+[ext_resource type="FontFile" uid="uid://6nbq2pyse73h" path="res://Fonts/IBMPlexMono-Bold.ttf" id="2_bfx40"]
+[ext_resource type="PackedScene" uid="uid://bitgskvn1l8bd" path="res://Prefabs/Room.tscn" id="3_bxapk"]
+[ext_resource type="Script" path="res://Scripts/RoomManager.gd" id="3_donw2"]
+[ext_resource type="FontFile" uid="uid://dr5iwv157or62" path="res://Fonts/IBMPlexMono-BoldItalic.ttf" id="3_qp81u"]
+[ext_resource type="Script" path="res://Scripts/Input.gd" id="4_5303g"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_j1dfa"]
+bg_color = Color(0.0430391, 0.0430392, 0.0430391, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_l3mc1"]
+bg_color = Color(0.197937, 0.197937, 0.197937, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_o0jt6"]
+bg_color = Color(0.329158, 0.329158, 0.329158, 1)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_7oh5q"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_kxgut"]
+
+[node name="Game" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_u8d2b")
+
+[node name="CommandProcessor" type="Node" parent="."]
+script = ExtResource("2_4bjr4")
+
+[node name="RoomManager" type="Node" parent="."]
+script = ExtResource("3_donw2")
+
+[node name="HouseRoom" parent="RoomManager" instance=ExtResource("3_bxapk")]
+room_name = "a House"
+room_description = "a random House"
+
+[node name="OutsideRoom" parent="RoomManager" instance=ExtResource("3_bxapk")]
+room_name = "a House"
+room_description = "a random House"
+
+[node name="Background" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_j1dfa")
+
+[node name="MarginContainer" type="MarginContainer" parent="Background"]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="Columns" type="VBoxContainer" parent="Background/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="GameInfo" type="PanelContainer" parent="Background/MarginContainer/Columns"]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 10.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_l3mc1")
+
+[node name="ScrollContainer" type="ScrollContainer" parent="Background/MarginContainer/Columns/GameInfo"]
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="History" type="VBoxContainer" parent="Background/MarginContainer/Columns/GameInfo/ScrollContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 16
+
+[node name="InputArea" type="PanelContainer" parent="Background/MarginContainer/Columns"]
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_o0jt6")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Background/MarginContainer/Columns/InputArea"]
+layout_mode = 2
+
+[node name="Caret" type="Label" parent="Background/MarginContainer/Columns/InputArea/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("2_bfx40")
+theme_override_font_sizes/font_size = 24
+text = " >"
+
+[node name="Input" type="LineEdit" parent="Background/MarginContainer/Columns/InputArea/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 10.0
+theme_override_fonts/font = ExtResource("3_qp81u")
+theme_override_font_sizes/font_size = 16
+theme_override_styles/focus = SubResource("StyleBoxEmpty_7oh5q")
+theme_override_styles/normal = SubResource("StyleBoxEmpty_kxgut")
+max_length = 32
+script = ExtResource("4_5303g")
+
+[connection signal="text_submitted" from="Background/MarginContainer/Columns/InputArea/HBoxContainer/Input" to="." method="_on_input_text_submitted"]
+[connection signal="text_submitted" from="Background/MarginContainer/Columns/InputArea/HBoxContainer/Input" to="Background/MarginContainer/Columns/InputArea/HBoxContainer/Input" method="_on_text_submitted"]

@@ -1,0 +1,15 @@
+[gd_scene load_steps=2 format=3 uid="uid://6g7hnkqdijph"]
+
+[ext_resource type="FontFile" uid="uid://dw7lcdh3umk5g" path="res://Fonts/IBMPlexMono-MediumItalic.ttf" id="1_v4clw"]
+
+[node name="Response" type="Label"]
+custom_minimum_size = Vector2(400, 0)
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 22.0
+grow_horizontal = 2
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("1_v4clw")
+theme_override_font_sizes/font_size = 16
+text = "This is what the game will give back"
+autowrap_mode = 3
